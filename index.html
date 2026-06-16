@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Chew Therapy</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="characters-data.js"></script>
+  <script src="sounds-data.js"></script>
+</head>
+<body>
+  <div id="app">
+    <div id="top-bar">
+      <div id="high-score">HIGH 0</div>
+      <div id="menu">
+        <button class="menu-btn" id="btn-characters" title="الشخصيات">C</button>
+        <button class="menu-btn" id="btn-sounds" title="الأصوات">S</button>
+        <button class="menu-btn" id="btn-settings" title="الإعدادات">⚙</button>
+      </div>
+    </div>
+
+    <div id="score">0</div>
+
+    <div id="character-area">
+      <div id="character-image">
+        <div id="default-placeholder">?</div>
+      </div>
+    </div>
+
+    <div id="panels">
+      <div class="panel hidden" id="panel-characters">
+        <div class="panel-header">
+          <span>الشخصيات</span>
+          <button class="panel-close">&times;</button>
+        </div>
+        <div class="panel-body" id="char-list"></div>
+      </div>
+
+      <div class="panel hidden" id="panel-sounds">
+        <div class="panel-header">
+          <span>الأصوات</span>
+          <button class="panel-close">&times;</button>
+        </div>
+        <div class="panel-body" id="sound-list"></div>
+      </div>
+
+      <div class="panel hidden" id="panel-settings">
+        <div class="panel-header">
+          <span>الإعدادات</span>
+          <button class="panel-close">&times;</button>
+        </div>
+        <div class="panel-body">
+          <div class="setting-row">
+            <span>مستوى الصوت</span>
+            <input type="range" id="volume-slider" min="0" max="100" value="70">
+          </div>
+          <div class="setting-row">
+            <span>الصوت</span>
+            <label class="toggle">
+              <input type="checkbox" id="mute-toggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <button id="reset-btn" class="panel-btn">حذف التقدم</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
