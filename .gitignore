@@ -9,3 +9,7 @@ coverage/
 *.pem
 *.key
 id_rsa*
+credentials*.json
+service-account*.json
+secrets/
+!.env.example

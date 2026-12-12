@@ -10,5 +10,10 @@ for js in (docs/"js").glob("*.js"):
 sw=(docs/"sw.js").read_text(encoding="utf-8")
 for asset in re.findall(r'"([\w./-]+)"',sw.split("ASSETS=")[1].split("]")[0]):
     if asset!="./" and not (docs/asset).exists(): errors.append(f"sw precache missing {asset}")
+# SW cache name must change when precached assets change: hash guard file.
+import hashlib
+assets=["index.html","style.css","js/data.js","js/audio.js","js/main.js","manifest.webmanifest"]
+digest=hashlib.sha256(b"".join((docs/a).read_bytes() for a in assets if (docs/a).exists())).hexdigest()[:12]
+if digest not in sw: errors.append(f"sw CACHE name must embed asset hash {digest} (bump on asset change)")
 print("ERRORS:",errors) if errors else print("site check OK")
 sys.exit(1 if errors else 0)

@@ -1,4 +1,4 @@
-const CACHE="chew-therapy-v3";
+const CACHE="chew-therapy-v3-150068331b74";
 const ASSETS=["./","index.html","style.css","js/data.js","js/audio.js","js/main.js","icon.png","icon-dark.png","manifest.webmanifest"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
