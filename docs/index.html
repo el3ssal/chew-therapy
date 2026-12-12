@@ -20,7 +20,9 @@
 <meta name="twitter:image" content="https://el3ssal.github.io/chew-therapy/og-image.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon.png" type="image/png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="icon-dark.png" type="image/png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -28,6 +30,7 @@
 <a class="skip" href="#chew-btn" data-i18n="skip">تخطَّ إلى اللعبة</a>
 <div id="app">
   <header id="top-bar">
+    <img src="icon.png" alt="" width="36" height="36">
     <div id="high-score" aria-live="off">HIGH 0</div>
     <nav id="menu" aria-label="Menu">
       <button class="menu-btn" id="btn-characters" aria-haspopup="dialog" aria-expanded="false" aria-controls="panel-characters" data-i18n-aria="characters">☺</button>

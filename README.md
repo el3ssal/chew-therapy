@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/icon.png" alt="Chew Therapy icon" width="96" height="96"></p>
+
 # Chew Therapy — لعبة مضغ خفيفة
 
 [![CI](https://github.com/el3ssal/chew-therapy/actions/workflows/ci.yml/badge.svg)](https://github.com/el3ssal/chew-therapy/actions/workflows/ci.yml)

@@ -10,3 +10,7 @@ unknown; they must not be re-added without documented source + license here.
 
 The code is dual-licensed MIT OR Apache-2.0 (see `LICENSE-MIT`,
 `LICENSE-APACHE`).
+
+## Icon
+
+The project icon was provided by Ahmed Elassal, who confirmed he is authorized to use it. No upstream source is claimed here.
