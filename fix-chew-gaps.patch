@@ -1,0 +1,66 @@
+# fix-chew-gaps: prepared 13 Dec 2026 vs exec tree (pre-icon local); rebase on live main, resolve icon hunks if any, run repo checks before merge. Chew: if check_site prints a different asset hash on live main, set docs/sw.js CACHE to chew-therapy-v3-<that hash>.
+diff --git a/.github/ISSUE_TEMPLATE/config.yml b/.github/ISSUE_TEMPLATE/config.yml
+index a0581e5..f0a9550 100644
+--- a/.github/ISSUE_TEMPLATE/config.yml
++++ b/.github/ISSUE_TEMPLATE/config.yml
+@@ -1,4 +1,4 @@
+-blank_issues_enabled: true
++blank_issues_enabled: false
+ contact_links:
+   - name: Security vulnerability
+     url: https://github.com/el3ssal/chew-therapy/security/advisories/new
+diff --git a/.gitignore b/.gitignore
+index f20955b..395839e 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -9,3 +9,7 @@ coverage/
+ *.pem
+ *.key
+ id_rsa*
++credentials*.json
++service-account*.json
++secrets/
++!.env.example
+diff --git a/docs/sw.js b/docs/sw.js
+index 556f45f..922a0cd 100644
+--- a/docs/sw.js
++++ b/docs/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE="chew-therapy-v2";
++const CACHE="chew-therapy-v3-3a5ecd9a11cd";
+ const ASSETS=["./","index.html","style.css","js/data.js","js/audio.js","js/main.js","favicon.svg","manifest.webmanifest"];
+ self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
+ self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+diff --git a/scripts/check_site.py b/scripts/check_site.py
+index ef5b72a..e04edba 100644
+--- a/scripts/check_site.py
++++ b/scripts/check_site.py
+@@ -10,5 +10,10 @@ for js in (docs/"js").glob("*.js"):
+ sw=(docs/"sw.js").read_text(encoding="utf-8")
+ for asset in re.findall(r'"([\w./-]+)"',sw.split("ASSETS=")[1].split("]")[0]):
+     if asset!="./" and not (docs/asset).exists(): errors.append(f"sw precache missing {asset}")
++# SW cache name must change when precached assets change: hash guard file.
++import hashlib
++assets=["index.html","style.css","js/data.js","js/audio.js","js/main.js","manifest.webmanifest"]
++digest=hashlib.sha256(b"".join((docs/a).read_bytes() for a in assets if (docs/a).exists())).hexdigest()[:12]
++if digest not in sw: errors.append(f"sw CACHE name must embed asset hash {digest} (bump on asset change)")
+ print("ERRORS:",errors) if errors else print("site check OK")
+ sys.exit(1 if errors else 0)
+diff --git a/tests/smoke.test.js b/tests/smoke.test.js
+index 710995b..a01c675 100644
+--- a/tests/smoke.test.js
++++ b/tests/smoke.test.js
+@@ -16,3 +16,13 @@ const audio=fs.readFileSync("docs/js/audio.js","utf8");
+ assert(audio.includes("maxOverlap"),"overlap cap");
+ assert(!fs.existsSync("docs/characters")&&!fs.existsSync("docs/sounds"),"no undocumented media dirs");
+ console.log("smoke tests OK");
++
++// Corrupt-save validation: extract validate() with its dependencies stubbed.
++const mainSrc=fs.readFileSync("docs/js/main.js","utf8");
++const validateSrc=mainSrc.slice(mainSrc.indexOf("function defaults"),mainSrc.indexOf("function faceSVG"));
++global.window.CHEW_DATA=window.CHEW_DATA; eval(validateSrc);
++const bad=validate({highScore:-5,totalClicks:"x",volume:9,unlockedChars:"nope",selectedChar:"ghost",lang:"fr"});
++assert.strictEqual(bad.highScore,0); assert.strictEqual(bad.volume,1);
++assert.deepStrictEqual(bad.unlockedChars,["round"]); assert.strictEqual(bad.selectedChar,"round");
++assert.strictEqual(bad.lang,"ar");
++console.log("corrupt-save validation OK");
