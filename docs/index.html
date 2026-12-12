@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chew Therapy — لعبة مضغ خفيفة</title>
+<meta name="description" content="لعبة clicker خفيفة للتسلية: انقر، اسمع أصوات مضغ مُصنّعة، وافتح شخصيات وأصواتًا جديدة — عربي وإنجليزي، بلا تتبع. A lightweight bilingual clicker toy with synthesized chewing sounds — no tracking.">
+<meta name="theme-color" content="#f7f5ef">
+<link rel="canonical" href="https://el3ssal.github.io/chew-therapy/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chew Therapy — لعبة مضغ خفيفة">
+<meta property="og:description" content="A lightweight bilingual clicker toy: tap, hear synthesized chewing sounds, unlock characters and sounds — no tracking. For fun, not medical treatment.">
+<meta property="og:url" content="https://el3ssal.github.io/chew-therapy/">
+<meta property="og:image" content="https://el3ssal.github.io/chew-therapy/og-image.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chew Therapy">
+<meta name="twitter:description" content="Bilingual clicker toy with synthesized chewing sounds. For fun, not medical treatment.">
+<meta name="twitter:image" content="https://el3ssal.github.io/chew-therapy/og-image.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#chew-btn" data-i18n="skip">تخطَّ إلى اللعبة</a>
+<div id="app">
+  <header id="top-bar">
+    <div id="high-score" aria-live="off">HIGH 0</div>
+    <nav id="menu" aria-label="Menu">
+      <button class="menu-btn" id="btn-characters" aria-haspopup="dialog" aria-expanded="false" aria-controls="panel-characters" data-i18n-aria="characters">☺</button>
+      <button class="menu-btn" id="btn-sounds" aria-haspopup="dialog" aria-expanded="false" aria-controls="panel-sounds" data-i18n-aria="sounds">♪</button>
+      <button class="menu-btn" id="btn-settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="panel-settings" data-i18n-aria="settings">⚙</button>
+      <button class="menu-btn lang-btn" id="btn-lang" aria-label="Switch language / تبديل اللغة">EN</button>
+    </nav>
+  </header>
+  <div id="score" aria-hidden="true">0</div>
+  <p id="hint" data-i18n="hint">انقر على الشخصية للمضغ</p>
+  <main id="character-area">
+    <button id="chew-btn" type="button" aria-label="Chew / امضغ">
+      <span id="character-face" aria-hidden="true"></span>
+    </button>
+  </main>
+  <p id="unlock-msg" role="status" aria-live="polite"></p>
+  <footer>
+    <span data-i18n="disclaimer">للتسلية والاسترخاء — ليست علاجًا طبيًا.</span>
+    <a href="https://github.com/el3ssal/chew-therapy">GitHub</a>
+    <a href="https://github.com/el3ssal/chew-therapy/blob/main/THIRD_PARTY_NOTICES.md" data-i18n="licenses">التراخيص</a>
+    <span>© Ahmed Elassal</span>
+  </footer>
+  <div id="panels">
+    <section class="panel hidden" id="panel-characters" role="dialog" aria-modal="false" aria-labelledby="title-characters">
+      <div class="panel-header"><h2 id="title-characters" data-i18n="characters">الشخصيات</h2>
+      <button class="panel-close" data-close aria-label="Close / إغلاق">×</button></div>
+      <div class="panel-body" id="char-list"></div>
+    </section>
+    <section class="panel hidden" id="panel-sounds" role="dialog" aria-modal="false" aria-labelledby="title-sounds">
+      <div class="panel-header"><h2 id="title-sounds" data-i18n="sounds">الأصوات</h2>
+      <button class="panel-close" data-close aria-label="Close / إغلاق">×</button></div>
+      <div class="panel-body" id="sound-list"></div>
+    </section>
+    <section class="panel hidden" id="panel-settings" role="dialog" aria-modal="false" aria-labelledby="title-settings">
+      <div class="panel-header"><h2 id="title-settings" data-i18n="settings">الإعدادات</h2>
+      <button class="panel-close" data-close aria-label="Close / إغلاق">×</button></div>
+      <div class="panel-body">
+        <div class="setting-row"><label for="volume-slider" data-i18n="volume">مستوى الصوت</label>
+          <input type="range" id="volume-slider" min="0" max="100" value="70"></div>
+        <div class="setting-row"><label for="mute-toggle" data-i18n="soundOn">الصوت</label>
+          <input type="checkbox" id="mute-toggle" checked></div>
+        <div class="setting-row"><label for="vibrate-toggle" data-i18n="vibration">الاهتزاز</label>
+          <input type="checkbox" id="vibrate-toggle" checked></div>
+        <button id="reset-btn" class="panel-btn" data-i18n="reset">حذف التقدم</button>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
