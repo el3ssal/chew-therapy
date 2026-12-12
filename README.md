@@ -7,8 +7,6 @@
 
 [English](#english) · [العربية](#العربية) · **[Play / العب](https://el3ssal.github.io/chew-therapy/)**
 
-> Screenshot: pending capture from the live site after merge (not fabricated).
-
 ## English
 
 A lightweight bilingual clicker toy: tap the character, hear synthesized
@@ -60,6 +58,3 @@ source and license in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 Dual-licensed under **MIT OR Apache-2.0** — see [LICENSE-MIT](LICENSE-MIT)
 and [LICENSE-APACHE](LICENSE-APACHE). No third-party media is included.
 
-## Identity / الهوية
-
-Rebuilt 12 Dec 2026 on Ahmed Elassal preferred identity: eye-comfortable off-white dotted background, indigo + petroleum + yellow accents, Georgia headings. أعيد بناؤه على هوية أحمد المفضلة: خلفية بيضاء مريحة منقطة، نيلي وبترولي وأصفر، وعناوين Georgia.
