@@ -1,17 +1,11 @@
-# Secrets — never commit
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+coverage/
 .env
 .env.*
-!.env.example
 *.pem
 *.key
-*.p12
-*.pfx
-credentials*.json
-service-account*.json
-secrets/
-
-# Local / OS
-.DS_Store
-__pycache__/
-*.pyc
-node_modules/
+id_rsa*
