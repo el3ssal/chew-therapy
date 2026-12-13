@@ -8,7 +8,7 @@ for ref in re.findall(r'(?:href|src)="([^"#]+)"',html):
 for js in (docs/"js").glob("*.js"):
     if "innerHTML" in js.read_text(encoding="utf-8"): errors.append(f"innerHTML in {js}")
 sw=(docs/"sw.js").read_text(encoding="utf-8")
-for asset in re.findall(r'"([\w./-]+)"',sw.split("ASSETS=")[1].split("]")[0]):
+for asset in re.findall(r'"([\w./-]+)"',re.split(r"ASSETS\s*=",sw)[1].split("]")[0]):
     if asset!="./" and not (docs/asset).exists(): errors.append(f"sw precache missing {asset}")
 # SW cache name must change when precached assets change: hash guard file.
 import hashlib
