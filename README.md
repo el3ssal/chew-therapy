@@ -13,6 +13,8 @@ A lightweight bilingual clicker toy: tap the character, hear synthesized
 chewing sounds, and unlock new characters and sounds as your clicks grow.
 **For fun and relaxation — not medical treatment**, despite the name.
 
+![Screenshot of the live game: character and click counter — لقطة من اللعبة الحية: الشخصية وعدّاد النقرات](assets/screenshot.png)
+
 ### Features
 - Arabic (RTL) + English UI with a language toggle, saved locally
 - Sounds synthesized with WebAudio — zero audio files, overlap-capped and
